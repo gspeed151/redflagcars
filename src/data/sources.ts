@@ -210,6 +210,42 @@ export const SRC = {
     title: "Samarins: 2008-2020 Dodge Grand Caravan common problems",
     url: "https://www.samarins.com/reviews/caravan.html",
   },
+  highlanderSamarins: {
+    title: "Samarins: 2008-2013 Toyota Highlander common problems",
+    url: "https://www.samarins.com/reviews/highlander_08.html",
+  },
+  toyotaOilCars: {
+    title: "Cars.com: 2007-2013 Toyota oil consumption issue (TSB SB0030-15)",
+    url: "https://www.cars.com/articles/2007-2013-toyota-oil-issue-1420690185925",
+  },
+  corollaOilCc: {
+    title: "CarComplaints: 2009 Corolla excessive oil consumption reports",
+    url: "https://m.carcomplaints.com/Toyota/Corolla/2009/engine/excessive_oil_consumption.shtml",
+  },
+  vwChainSuit: {
+    title: "CarComplaints: Volkswagen timing chain tensioner lawsuit",
+    url: "https://www.carcomplaints.com/news/2016/volkswagen-timing-chain-tensioner-lawsuit.shtml",
+  },
+  vwChainSettled: {
+    title: "Kessler Topaz: Volkswagen timing chain case (settled)",
+    url: "https://www.ktmc.com/settled-cases/volkswagen-timing-chain-i",
+  },
+  cx5Samarins: {
+    title: "Samarins: Mazda CX-5 2013-2016 common problems",
+    url: "https://www.samarins.com/reviews/mazda-cx5.html",
+  },
+  malibuAutotrader: {
+    title: "AutoTrader.ca: used vehicle review, Chevrolet Malibu 2013-2015",
+    url: "https://www.autotrader.ca/editorial/expert-reviews/chevrolet/malibu/used-vehicle-review-chevrolet-malibu-2013-2015/",
+  },
+  fusionFireRecall: {
+    title: "Cars.com: 2013-2016 Focus and 2013-2015 Fusion recall alert",
+    url: "https://www.cars.com/articles/2013-2016-ford-focus-2013-2015-fusion-recall-alert-1420699397774",
+  },
+  fusionFireCc: {
+    title: "CarComplaints: 2013 Ford Fusion engine fire reports",
+    url: "https://carcomplaints.com/Ford/Fusion/2013/engine/engine_fire.shtml",
+  },
   nhtsaRecalls: {
     title: "NHTSA: check any VIN for open recalls",
     url: "https://www.nhtsa.gov/recalls",
