@@ -115,3 +115,63 @@ describe("proxy 404s", () => {
     expect(isPublishedCarPath("/cars/bogus")).toBe(false);
   });
 });
+
+import { bestYears, getComparePairs, rate, scoreYears, segmentOf, worstYears } from "@/lib/insights";
+import { createRateLimiter } from "@/lib/ratelimit";
+
+describe("insights", () => {
+  it("rates years by severity", () => {
+    expect(rate(0, 0)).toBe("good");
+    expect(rate(0, 2)).toBe("inspect");
+    expect(rate(1, 0)).toBe("proof");
+    expect(rate(2, 1)).toBe("avoid");
+  });
+
+  it("best years never include a red-flag year when clean ones exist", () => {
+    const scores = scoreYears("nissan", "rogue");
+    expect(scores.length).toBeGreaterThan(5);
+    const best = bestYears(scores);
+    if (scores.some((s) => s.red === 0)) expect(best[0].red).toBe(0);
+    for (const w of worstYears(scores)) expect(w.score).toBeGreaterThan(0);
+  });
+
+  it("compare pairs are same segment, cross-brand and unique", () => {
+    const pairs = getComparePairs();
+    expect(pairs.length).toBeGreaterThan(20);
+    expect(new Set(pairs.map((p) => p.slug)).size).toBe(pairs.length);
+    for (const p of pairs) {
+      expect(p.a.segment).toBe(p.b.segment);
+      expect(p.a.makeSlug).not.toBe(p.b.makeSlug);
+    }
+    expect(segmentOf("Full-size pickup")).toBe("Full-size pickup");
+    expect(segmentOf("Compact SUV")).toBe("Compact SUV");
+  });
+});
+
+describe("rate limiter", () => {
+  it("blocks after the limit and resets after the window", () => {
+    const check = createRateLimiter({ limit: 2, windowMs: 1000 });
+    expect(check("a", 0).ok).toBe(true);
+    expect(check("a", 10).ok).toBe(true);
+    const third = check("a", 20);
+    expect(third.ok).toBe(false);
+    expect(third.retryAfterSec).toBe(1);
+    expect(check("b", 20).ok).toBe(true);
+    expect(check("a", 1001).ok).toBe(true);
+  });
+
+  it("caps memory use", () => {
+    const check = createRateLimiter({ limit: 1, windowMs: 60_000, maxKeys: 3 });
+    for (let i = 0; i < 10; i++) check(`k${i}`, 0);
+    expect(check("k9", 0).ok).toBe(false);
+  });
+});
+
+import { CATEGORIES, issuesIn } from "@/lib/problems";
+
+describe("problem categories", () => {
+  it("every category has entries and slugs are unique", () => {
+    expect(new Set(CATEGORIES.map((c) => c.slug)).size).toBe(CATEGORIES.length);
+    for (const c of CATEGORIES) expect(issuesIn(c).length).toBeGreaterThan(0);
+  });
+});

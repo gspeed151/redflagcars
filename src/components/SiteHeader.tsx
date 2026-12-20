@@ -3,6 +3,7 @@ import { SITE_NAME } from "@/lib/site";
 
 const NAV = [
   { href: "/cars", label: "Car guides" },
+  { href: "/compare", label: "Compare" },
   { href: "/vin-check", label: "VIN recall check" },
   { href: "/checklist", label: "Checklist" },
 ];

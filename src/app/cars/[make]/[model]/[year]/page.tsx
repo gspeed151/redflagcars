@@ -9,6 +9,8 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { Sidebar } from "@/components/Sidebar";
 import { WALK_AWAY } from "@/data/checklist";
 import { formatYears, getAllYearParams, getYearView } from "@/lib/catalog";
+import { RatingPill } from "@/components/RatingPill";
+import { comparesFor, modelTitle, rate, RATING_LABEL } from "@/lib/insights";
 import { LAST_REVIEWED, MONEY, SITE_NAME, SITE_URL } from "@/lib/site";
 
 
@@ -42,6 +44,9 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
   const { guide, year, issues } = view;
   const name = `${year} ${guide.make} ${guide.model}`;
   const reds = issues.filter((i) => i.severity === "red").length;
+  const ambers = issues.filter((i) => i.severity === "amber").length;
+  const rating = rate(reds, ambers);
+  const compares = comparesFor(make, model).slice(0, 6);
   const prev = year > guide.years[0] ? year - 1 : null;
   const next = year < guide.years[1] ? year + 1 : null;
   const faqs = [
@@ -51,7 +56,7 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
         ? `The known pattern problems are: ${issues.map((i) => i.title.toLowerCase()).join("; ")}.`
         : `We don't have a pattern problem on file for the ${year}. Run a full inspection and a VIN recall check anyway.`,
     },
-    { q: `Is the ${name} a good used car to buy?`, a: guide.verdict },
+    { q: `Should I buy a used ${name}?`, a: `Our rating: ${RATING_LABEL[rating]}. ${guide.verdict}` },
     {
       q: `How do I check a ${name} for recalls?`,
       a: "Enter the VIN in our free recall check to see every recall issued for it, then confirm which are still open on that exact car at nhtsa.gov/recalls or with a franchised dealer. Recall repairs are free.",
@@ -79,6 +84,9 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
           <div
             className={`rounded-xl p-5 ${reds ? "border border-red-200 bg-red-50" : "border border-emerald-200 bg-emerald-50"}`}
           >
+            <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium">
+              Should you buy one? <RatingPill rating={rating} />
+            </p>
             <p className="font-semibold">
               {reds
                 ? `${reds} red flag${reds > 1 ? "s" : ""} to check on a ${name}`
@@ -87,6 +95,11 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
                   : `No known pattern problems on file for the ${year}`}
             </p>
             <p className="mt-1 text-stone-700">{guide.verdict}</p>
+            <p className="mt-2 text-sm">
+              <Link href={`/cars/${make}/${model}/best-years`} className="font-medium text-red-700 underline">
+                See the best and worst {guide.model} years
+              </Link>
+            </p>
           </div>
 
           <h2 className="mt-8 text-2xl font-semibold">Known problems</h2>
@@ -135,6 +148,24 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
               </div>
             ))}
           </dl>
+
+          {compares.length > 0 && (
+            <>
+              <h2 className="mt-8 text-2xl font-semibold">Cross-shopping?</h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {compares.map((c) => {
+                  const other = c.a.makeSlug === make && c.a.modelSlug === model ? c.b : c.a;
+                  return (
+                    <li key={c.slug}>
+                      <Link href={`/compare/${c.slug}`} className="inline-block rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm hover:border-red-400 hover:text-red-700">
+                        {guide.model} vs {modelTitle(other)}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
 
           <EmailSignup context={`${guide.make} ${guide.model}`} />
 

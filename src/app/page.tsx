@@ -3,10 +3,14 @@ import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { GUIDES } from "@/data/guides";
 import { formatYears, getMakes, slugify } from "@/lib/catalog";
+import { getComparePairs, modelTitle } from "@/lib/insights";
+import { CATEGORIES } from "@/lib/problems";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function Home() {
   const makes = getMakes();
+  const popular = ["honda-cr-v-vs-toyota-rav4", "chevrolet-silverado-1500-vs-ford-f-150", "ford-f-150-vs-ram-1500", "honda-accord-vs-toyota-camry", "chevrolet-traverse-vs-honda-pilot", "nissan-rogue-vs-toyota-rav4"];
+  const pairs = getComparePairs().filter((p) => popular.includes(p.slug));
   const redFlags = GUIDES.filter((g) => g.issues.some((i) => i.severity === "red")).slice(0, 6);
   return (
     <>
@@ -56,6 +60,32 @@ export default function Home() {
       </section>
 
       <AdSlot />
+
+      <section className="mt-10 grid gap-6 md:grid-cols-2">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Popular head-to-heads</h2>
+          <ul className="mt-3 space-y-2">
+            {pairs.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/compare/${p.slug}`} className="text-red-700 underline">
+                  {modelTitle(p.a)} vs {modelTitle(p.b)}
+                </Link>
+              </li>
+            ))}
+            <li><Link href="/compare" className="font-medium underline">All comparisons →</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Problems by type</h2>
+          <ul className="mt-3 space-y-2">
+            {CATEGORIES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/problems/${c.slug}`} className="text-red-700 underline">Cars with {c.phrase}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight">Biggest red flags right now</h2>

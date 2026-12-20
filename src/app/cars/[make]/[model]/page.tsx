@@ -54,7 +54,12 @@ export default async function ModelPage(props: PageProps<"/cars/[make]/[model]">
       </h1>
       <section aria-labelledby="best-worst" className="mt-6 overflow-x-auto rounded-xl border border-stone-200 bg-white p-5">
         <h2 id="best-worst" className="text-xl font-semibold">Best and worst years at a glance</h2>
-        <p className="mt-1 text-sm text-stone-600">Count of known problems on file for each model year.</p>
+        <p className="mt-1 text-sm text-stone-600">
+          Count of known problems on file for each model year.{" "}
+          <Link href={`/cars/${make}/${model}/best-years`} className="font-medium text-red-700 underline">
+            See every year rated
+          </Link>
+        </p>
         <table className="mt-3 w-full min-w-[420px] text-sm">
           <thead>
             <tr className="text-left text-stone-500">
