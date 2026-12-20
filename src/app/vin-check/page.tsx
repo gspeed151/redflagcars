@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ToolsBox } from "@/components/ToolsBox";
+import { EmailSignup } from "@/components/EmailSignup";
+import { Sidebar } from "@/components/Sidebar";
 import { getAllYearParams } from "@/lib/catalog";
 import { VinForm } from "./VinForm";
 
@@ -27,8 +28,9 @@ export default function VinCheckPage() {
         <div>
           <VinForm guideKeys={guideKeys} />
           <AdSlot />
+          <EmailSignup />
         </div>
-        <ToolsBox />
+        <Sidebar />
       </div>
     </>
   );

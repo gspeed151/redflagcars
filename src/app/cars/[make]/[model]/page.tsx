@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { IssueCard } from "@/components/IssueCard";
-import { ToolsBox } from "@/components/ToolsBox";
+import { Sidebar } from "@/components/Sidebar";
 import { GUIDES } from "@/data/guides";
-import { formatYears, getMake, getModelGuides, slugify, yearsList } from "@/lib/catalog";
+import { formatYears, getMake, getModelGuides, getYearView, slugify, yearsList } from "@/lib/catalog";
+import { MONEY } from "@/lib/site";
 
 
 export function generateStaticParams() {
@@ -51,6 +52,39 @@ export default async function ModelPage(props: PageProps<"/cars/[make]/[model]">
       <h1 className="mt-4 text-3xl font-bold tracking-tight">
         {makeName} {modelName} problems by year
       </h1>
+      <section aria-labelledby="best-worst" className="mt-6 overflow-x-auto rounded-xl border border-stone-200 bg-white p-5">
+        <h2 id="best-worst" className="text-xl font-semibold">Best and worst years at a glance</h2>
+        <p className="mt-1 text-sm text-stone-600">Count of known problems on file for each model year.</p>
+        <table className="mt-3 w-full min-w-[420px] text-sm">
+          <thead>
+            <tr className="text-left text-stone-500">
+              <th className="py-1 font-medium">Year</th>
+              <th className="py-1 font-medium">Red flags</th>
+              <th className="py-1 font-medium">Watch for</th>
+              <th className="py-1 font-medium">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            {guides.flatMap((g) =>
+              yearsList(g.years).map((y) => {
+                const v = getYearView(make, model, y)!;
+                const red = v.issues.filter((i) => i.severity === "red").length;
+                const amber = v.issues.filter((i) => i.severity === "amber").length;
+                return (
+                  <tr key={y} className="border-t border-stone-100">
+                    <td className="py-1.5">
+                      <Link href={`/cars/${make}/${model}/${y}`} className="text-red-700 underline">{y}</Link>
+                    </td>
+                    <td className="py-1.5 tabular-nums">{red}</td>
+                    <td className="py-1.5 tabular-nums">{amber}</td>
+                    <td className="py-1.5">{red ? "Red flag: check carefully" : amber ? "Watch items to check" : "No pattern problems on file"}</td>
+                  </tr>
+                );
+              }),
+            )}
+          </tbody>
+        </table>
+      </section>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_280px]">
         <div className="space-y-10">
           {guides.map((g) => (
@@ -80,11 +114,9 @@ export default async function ModelPage(props: PageProps<"/cars/[make]/[model]">
               </div>
             </section>
           ))}
-          <AdSlot />
+          <AdSlot slot={MONEY.adSlotInArticle} />
         </div>
-        <div className="space-y-4">
-          <ToolsBox />
-        </div>
+        <Sidebar />
       </div>
     </>
   );

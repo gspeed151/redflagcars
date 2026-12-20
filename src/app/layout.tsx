@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Tracker } from "@/components/Tracker";
 import { MONEY, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -14,9 +15,12 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description:
     "Free guides to the known problems on popular used cars by year, make and model, a free VIN recall check, and a printable used-car inspection checklist.",
-  openGraph: { siteName: SITE_NAME, type: "website" },
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
+
+export const viewport: Viewport = { themeColor: "#1c1917" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -33,6 +37,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Tracker />
+        {MONEY.gaId && (
+          <>
+            <Script
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MONEY.gaId)}`}
+            />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(MONEY.gaId)});`}
+            </Script>
+          </>
+        )}
         {MONEY.adsenseClient && (
           <Script
             async

@@ -55,6 +55,65 @@ const vq40Chains: Omit<Issue, "id" | "years"> = {
   sources: [SRC.vq40ChainTsb],
 };
 
+const thetaIssue = (id: string, years: [number, number], brand: string): Issue => ({
+  id,
+  years,
+  title: "Theta II engine bearing failure",
+  appliesTo: "2.0L turbo and 2.4L GDI (Theta II)",
+  severity: "red",
+  summary:
+    "Rod bearings can wear early, leading to knocking, oil loss and sudden engine failure. The October 2019 Hyundai and Kia settlement gives covered cars lifetime warranty coverage on short-block repairs, for original and later owners.",
+  symptoms: "Knocking that rises with engine speed, stalling, oil burning, oil pressure light.",
+  howToCheck: `Listen for knock on a cold start and under load. Run the VIN for recalls and ask a ${brand} dealer whether the knock-sensor software update was done and whether the lifetime coverage applies.`,
+  cost: "Engine replacement about $4,000 to $7,000 if not covered.",
+  coverage: "Lifetime short-block warranty for covered cars under the 2019 settlement.",
+  sources: [SRC.thetaSettlement, SRC.thetaHowToTell],
+});
+
+const subaruOil = (id: string, years: [number, number], engine: string): Issue => ({
+  id,
+  years,
+  title: "Excessive oil consumption",
+  appliesTo: engine,
+  severity: "amber",
+  summary:
+    "Some early FB-series Subaru engines burn oil between changes because of piston ring design. A 2016 class-action settlement extended the engine warranty to 8 years or 100,000 miles, which has now run out on nearly all of them.",
+  symptoms: "Oil level dropping between changes, low-oil light, blue smoke, fouled spark plugs.",
+  howToCheck:
+    "Check the dipstick: low oil on a car that was just serviced is a red flag. Ask the owner how often they add oil and whether a dealer did a short-block replacement.",
+  cost: "Short block or piston rings about $3,000 to $6,000.",
+  coverage: "Settlement extended coverage to 8 years/100,000 miles. Expired on most cars.",
+  sources: [SRC.subaruOilSettlement],
+});
+
+const toyotaFrame = (id: string, years: [number, number]): Issue => ({
+  id,
+  years,
+  title: "Frame rust (settlement)",
+  severity: "red",
+  summary:
+    "Frames on these trucks had poor rust protection and can rot through, especially in snow-belt and coastal states. Toyota settled a class action for up to $3.4 billion to inspect and replace frames.",
+  symptoms: "Flaking, scaling or holes in the frame rails, crossmembers and rear spring mounts.",
+  howToCheck:
+    "Get under the truck with a flashlight and a screwdriver handle. Tap the frame near the rear wheels and under the cab. Soft spots, holes or flakes that come off in sheets = walk away. Ask for frame replacement paperwork.",
+  cost: "Frame replacement runs well into five figures; usually more than the truck is worth.",
+  coverage: "Settlement frame inspection and replacement program. Check eligibility with the VIN at a Toyota dealer.",
+  sources: [SRC.toyotaFrameSettlement],
+});
+
+const tipm = (id: string, years: [number, number]): Issue => ({
+  id,
+  years,
+  title: "Power module (TIPM) fuel pump relay: no-start or stalling",
+  severity: "amber",
+  summary:
+    "A fuel pump relay inside the Totally Integrated Power Module can fail, so the engine won't start or stalls while driving. Federal regulators confirmed this on 2011 to 2013 models and recalls followed.",
+  symptoms: "Cranks but won't start, stalls while driving, random electrical problems.",
+  howToCheck: "Run the VIN for open recalls. Start the car several times and ask about no-start history or TIPM replacement.",
+  cost: "Free if the recall is open. A TIPM replacement otherwise is about $1,000 to $1,500.",
+  sources: [SRC.tipmInvestigation],
+});
+
 export const GUIDES: Guide[] = [
   {
     make: "Nissan",
@@ -387,12 +446,12 @@ export const GUIDES: Guide[] = [
         appliesTo: "2.0L turbo and 2.4L GDI (Theta II)",
         severity: "red",
         summary:
-          "Machining debris can damage connecting rod bearings, leading to knocking, oil loss and sudden engine failure, sometimes fire. A 2019 settlement added a lifetime warranty for covered engines.",
+          "Machining debris can damage connecting rod bearings, leading to knocking, oil loss and sudden engine failure, sometimes fire. An October 2019 settlement added lifetime warranty coverage for short-block repairs on covered cars, for original and later owners.",
         symptoms: "Engine knock that rises with speed, stalling, oil burning, oil pressure light.",
         howToCheck:
           "Listen for knock on a cold start and under load. Run the VIN for the recall and ask a Hyundai dealer whether the knock sensor software and lifetime warranty apply.",
         cost: "Engine replacement $4,000 to $7,000 if not covered.",
-        coverage: "Lifetime engine warranty for covered owners under the 2019 settlement.",
+        coverage: "Lifetime short-block warranty for covered cars under the 2019 settlement (original and later owners).",
         sources: [SRC.thetaSettlement, SRC.thetaHowToTell],
       },
     ],
@@ -414,11 +473,11 @@ export const GUIDES: Guide[] = [
         appliesTo: "2.0L turbo and 2.4L GDI (Theta II)",
         severity: "red",
         summary:
-          "Rod bearing damage can lead to knocking and engine failure. Kia and Hyundai settled in 2019 with a lifetime warranty for covered engines.",
+          "Rod bearing damage can lead to knocking and engine failure. Kia and Hyundai settled in 2019 with lifetime short-block warranty coverage for covered cars.",
         symptoms: "Knocking, stalling, oil burning.",
         howToCheck: "Cold-start listen, VIN recall check, and ask a Kia dealer about lifetime coverage.",
         cost: "Engine replacement $4,000 to $7,000 if not covered.",
-        coverage: "Lifetime engine warranty for covered owners under the 2019 settlement.",
+        coverage: "Lifetime short-block warranty for covered cars under the 2019 settlement (original and later owners).",
         sources: [SRC.thetaSettlement, SRC.thetaHowToTell],
       },
     ],
@@ -499,5 +558,282 @@ export const GUIDES: Guide[] = [
       },
     ],
     extraChecks: ["Check the rear swing gate and the 4WD coupling for noise."],
+  },
+  {
+    make: "Hyundai",
+    model: "Santa Fe Sport",
+    generation: "3rd gen (AN)",
+    years: [2013, 2018],
+    bodyStyle: "Midsize SUV",
+    verdict:
+      "Roomy and well equipped for the money, but it uses the same Theta II engines as the Sonata. Confirm the engine coverage with the VIN before you buy.",
+    issues: [thetaIssue("santafesport-theta", [2013, 2018], "Hyundai")],
+    extraChecks: ["Check the AWD coupling for binding on tight, slow turns."],
+  },
+  {
+    make: "Hyundai",
+    model: "Tucson",
+    generation: "3rd gen (TL)",
+    years: [2016, 2021],
+    bodyStyle: "Compact SUV",
+    verdict:
+      "A solid small SUV. The 2018 and 2019 models with the 2.4L are part of the Theta II settlement; the 1.6L turbo uses a dual-clutch automatic that some owners find jerky at low speed.",
+    issues: [thetaIssue("tucson-theta", [2018, 2019], "Hyundai")],
+    extraChecks: ["On 1.6L turbo models, test low-speed creep and stop-and-go behavior."],
+  },
+  {
+    make: "Kia",
+    model: "Sorento",
+    generation: "2nd gen (XM)",
+    years: [2011, 2015],
+    bodyStyle: "Midsize SUV",
+    verdict:
+      "Cheap 3-row SUV, but the four-cylinder engines are part of the Theta II settlement. The V6 avoids it.",
+    issues: [thetaIssue("sorento2-theta", [2011, 2015], "Kia")],
+    extraChecks: ["Confirm which engine it has: the settlement covers the 2.4L and 2.0L turbo four-cylinders."],
+  },
+  {
+    make: "Kia",
+    model: "Sorento",
+    generation: "3rd gen (UM)",
+    years: [2016, 2020],
+    bodyStyle: "Midsize SUV",
+    verdict: "Nicer inside than the last one. 2016 to 2019 four-cylinder models are covered by the Theta II settlement.",
+    issues: [thetaIssue("sorento3-theta", [2016, 2019], "Kia")],
+    extraChecks: ["Check the third-row seat latches and the power liftgate."],
+  },
+  {
+    make: "Kia",
+    model: "Sportage",
+    generation: "3rd gen (SL)",
+    years: [2011, 2016],
+    bodyStyle: "Compact SUV",
+    verdict: "Sporty and cheap, with the Theta II engine risk. A covered car with service records is a fine buy.",
+    issues: [thetaIssue("sportage3-theta", [2011, 2016], "Kia")],
+    extraChecks: ["Listen for a ticking engine at idle and check the oil level."],
+  },
+  {
+    make: "Kia",
+    model: "Sportage",
+    generation: "4th gen (QL)",
+    years: [2017, 2022],
+    bodyStyle: "Compact SUV",
+    verdict: "2017 to 2019 models are part of the Theta II settlement; 2020 and up are not.",
+    issues: [thetaIssue("sportage4-theta", [2017, 2019], "Kia")],
+    extraChecks: ["Test the infotainment screen and backup camera."],
+  },
+  {
+    make: "Subaru",
+    model: "Forester",
+    generation: "3rd gen (SH)",
+    years: [2009, 2013],
+    bodyStyle: "Compact SUV",
+    verdict:
+      "Great in snow. 2011 to 2013 models with the newer 2.5L FB engine can burn oil; earlier cars have the older EJ engine, which is known for head gasket leaks.",
+    issues: [subaruOil("forester3-oil", [2011, 2013], "2.5L FB25")],
+    extraChecks: [
+      "Look for oil or coolant seeping where the cylinder heads meet the block (head gaskets).",
+      "All four tires must match in brand and wear, or the AWD system can be damaged.",
+    ],
+  },
+  {
+    make: "Subaru",
+    model: "Forester",
+    generation: "4th gen (SJ)",
+    years: [2014, 2018],
+    bodyStyle: "Compact SUV",
+    verdict: "A safe, practical pick. Only the 2014 was in the oil-burning settlement; CVT service history still matters.",
+    issues: [subaruOil("forester4-oil", [2014, 2014], "2.5L FB25")],
+    extraChecks: ["Ask for CVT fluid service records and check that all four tires match."],
+  },
+  {
+    make: "Subaru",
+    model: "Outback",
+    generation: "4th gen (BR)",
+    years: [2010, 2014],
+    bodyStyle: "Wagon / crossover",
+    verdict: "Comfortable, roomy and great in snow. 2013 2.5L cars are in the oil-burning settlement.",
+    issues: [subaruOil("outback4-oil", [2013, 2013], "2.5L FB25")],
+    extraChecks: ["Check for head gasket seepage on 2010 to 2012 cars with the older EJ engine."],
+  },
+  {
+    make: "Subaru",
+    model: "Impreza",
+    generation: "4th gen (GJ)",
+    years: [2012, 2016],
+    bodyStyle: "Compact car",
+    verdict: "Affordable AWD commuter. 2012 and 2013 models are in the oil-burning settlement.",
+    issues: [subaruOil("impreza4-oil", [2012, 2013], "2.0L FB20")],
+    extraChecks: ["Ask for CVT fluid records and check that all four tires match."],
+  },
+  {
+    make: "Subaru",
+    model: "Crosstrek",
+    generation: "1st gen (XV Crosstrek)",
+    years: [2013, 2017],
+    bodyStyle: "Subcompact SUV",
+    verdict: "Popular and holds value. The 2013 model is in the oil-burning settlement.",
+    issues: [subaruOil("crosstrek1-oil", [2013, 2013], "2.0L FB20")],
+    extraChecks: ["Check that all four tires match and look for curb damage from off-road use."],
+  },
+  {
+    make: "Toyota",
+    model: "Tacoma",
+    generation: "2nd gen",
+    years: [2005, 2015],
+    bodyStyle: "Midsize pickup",
+    verdict:
+      "Legendary resale value, but 2005 to 2010 frames are a known rust problem. A frame check is non-negotiable.",
+    issues: [toyotaFrame("tacoma2-frame", [2005, 2010])],
+    extraChecks: [
+      "Check the rear leaf spring hangers and the spare tire area for rot.",
+      "Look for a frame replacement sticker or paperwork.",
+    ],
+  },
+  {
+    make: "Toyota",
+    model: "Tundra",
+    generation: "2nd gen",
+    years: [2007, 2013],
+    bodyStyle: "Full-size pickup",
+    verdict: "Tough V8 trucks. 2007 and 2008 frames are part of Toyota's frame rust settlement.",
+    issues: [toyotaFrame("tundra2-frame", [2007, 2008])],
+    extraChecks: ["Check the cam tower area for oil leaks on the 4.7L and 5.7L V8."],
+  },
+  {
+    make: "Ford",
+    model: "Explorer",
+    generation: "5th gen",
+    years: [2011, 2019],
+    bodyStyle: "3-row SUV",
+    verdict:
+      "Roomy and comfortable, but 2011 to 2017 models drew a federal investigation into exhaust fumes in the cabin. Check for the dealer fix.",
+    issues: [
+      {
+        id: "explorer5-exhaust",
+        years: [2011, 2017],
+        title: "Exhaust smell in the cabin",
+        severity: "red",
+        summary:
+          "Federal regulators investigated reports of exhaust odor and possible carbon monoxide inside 2011 to 2017 Explorers. Ford issued a service bulletin to reseal the rear of the body and update the AC settings.",
+        symptoms: "Exhaust or sulfur smell inside, especially under hard acceleration with the AC on recirculate.",
+        howToCheck:
+          "On the test drive, accelerate hard with the AC on recirculate and sniff for exhaust. Ask for the service bulletin repair records.",
+        cost: "Dealer reseal under the bulletin; out of pocket a few hundred dollars.",
+        coverage: "Ford service bulletin TSB 14-0130 (2011 to 2015) and customer hotline.",
+        sources: [SRC.explorerExhaustCr, SRC.explorerExhaustNhtsa],
+      },
+    ],
+    extraChecks: ["Check for coolant leaks around the 3.5L V6 water pump (it sits inside the engine)."],
+  },
+  {
+    make: "Jeep",
+    model: "Cherokee",
+    generation: "5th gen (KL)",
+    years: [2014, 2018],
+    bodyStyle: "Compact SUV",
+    verdict:
+      "Comfortable and capable, but early models had a rough 9-speed automatic. Make sure the software updates and recalls are done.",
+    issues: [
+      {
+        id: "cherokee-9spd",
+        years: [2014, 2015],
+        title: "Rough, slow or erratic 9-speed automatic",
+        appliesTo: "9-speed automatic (948TE)",
+        severity: "amber",
+        summary:
+          "The 9-speed automatic drew many complaints on early Cherokees. Chrysler issued software reflashes and a recall covered about 82,000 Cherokees.",
+        symptoms: "Harsh or delayed shifts, hesitation, unexpected neutral, warning lights.",
+        howToCheck:
+          "Drive through every gear, including slow stop-and-go. Run the VIN for open recalls and ask for transmission software update records.",
+        cost: "Software updates free at a dealer; transmission replacement $3,500 to $5,500.",
+        sources: [SRC.cherokee9spdReflash, SRC.cherokee9spdRecall],
+      },
+    ],
+    extraChecks: ["Check the 4WD system and the engine for oil leaks on the 2.4L."],
+  },
+  {
+    make: "Jeep",
+    model: "Grand Cherokee",
+    generation: "4th gen (WK2)",
+    years: [2011, 2021],
+    bodyStyle: "Midsize SUV",
+    verdict:
+      "Comfortable and capable. Early 2011 to 2013 models had a power-module relay that causes no-starts and stalling.",
+    issues: [tipm("grandcherokee-tipm", [2011, 2013])],
+    extraChecks: ["Test the air suspension (if equipped) at every height setting."],
+  },
+  {
+    make: "Dodge",
+    model: "Durango",
+    generation: "3rd gen (WD)",
+    years: [2011, 2023],
+    bodyStyle: "3-row SUV",
+    verdict: "Muscle-car feel in a family SUV. 2011 to 2013 models share the Grand Cherokee's power-module relay issue.",
+    issues: [tipm("durango-tipm", [2011, 2013])],
+    extraChecks: ["Listen for a ticking Hemi V8 (lifter wear) on 5.7L models."],
+  },
+  {
+    make: "Honda",
+    model: "Odyssey",
+    generation: "2nd gen",
+    years: [1999, 2004],
+    bodyStyle: "Minivan",
+    verdict:
+      "Roomy and cheap now, but these automatic transmissions are famous for failing. Budget for one unless there's proof it was replaced.",
+    issues: [
+      {
+        id: "odyssey2-trans",
+        years: [2002, 2004],
+        title: "Automatic transmission gear failure (recall)",
+        appliesTo: "5-speed automatic",
+        severity: "red",
+        summary:
+          "Heat can build up between second gears in the automatic transmission, chipping or breaking teeth. Honda recalled these vans to add lubrication or replace damaged transmissions.",
+        symptoms: "Slipping, flashing D light, harsh or delayed shifts, transmission lockup.",
+        howToCheck: "Run the VIN for open recalls, ask for transmission replacement records, and test every shift.",
+        cost: "Transmission replacement about $3,000 to $4,500.",
+        coverage: "Safety recall 04V176.",
+        sources: [SRC.odysseyTransRecall],
+      },
+    ],
+    extraChecks: ["Test both power sliding doors many times."],
+  },
+  {
+    make: "Honda",
+    model: "Accord",
+    generation: "7th gen",
+    years: [2003, 2007],
+    bodyStyle: "Midsize car",
+    verdict:
+      "A dependable classic, but V6 automatics are a weak spot and almost every one has Takata airbag recalls to confirm.",
+    issues: [
+      {
+        id: "accord7-trans",
+        years: [2003, 2004],
+        title: "Automatic transmission gear failure (recall)",
+        appliesTo: "V6 automatic",
+        severity: "amber",
+        summary: "Same second-gear heat problem as the Odyssey, recalled by Honda.",
+        symptoms: "Slipping, harsh shifts, flashing D light.",
+        howToCheck: "Run the VIN for open recalls and ask for transmission records.",
+        cost: "Transmission replacement about $2,500 to $4,000.",
+        coverage: "Safety recall 04V176.",
+        sources: [SRC.accordTransRecall],
+      },
+      {
+        id: "accord7-takata",
+        years: [2003, 2007],
+        title: "Takata airbag inflator recalls",
+        severity: "red",
+        summary:
+          "Original and some replacement airbag inflators can explode in a crash and throw metal fragments. Several recalls cover these cars.",
+        symptoms: "None until a crash. This must be checked by VIN.",
+        howToCheck: "Run the VIN for open recalls. Don't buy one with an open airbag recall until it's fixed.",
+        cost: "Free at a Honda dealer.",
+        sources: [SRC.accordTransRecall, SRC.nhtsaRecalls],
+      },
+    ],
+    extraChecks: ["Check that the power steering hose isn't leaking onto the exhaust (V6, recalled)."],
   },
 ];

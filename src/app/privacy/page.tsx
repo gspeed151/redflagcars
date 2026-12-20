@@ -19,8 +19,12 @@ export default function Privacy() {
         <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>.
       </p>
       <p>
-        <strong>Analytics.</strong> We may use privacy-friendly, cookie-free analytics to count page
-        views.
+        <strong>Analytics.</strong> We count page views, outbound partner clicks and VIN checks
+        with our own cookie-free counter. It stores the page, the referring website and the device
+        type (phone, tablet or computer), never your IP address or anything that identifies you. We
+        also use Google Analytics, which sets cookies to measure visits; you can opt out with
+        Google&apos;s{" "}
+        <a className="underline" href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">opt-out add-on</a>.
       </p>
       <p>
         <strong>Affiliate links.</strong> Some outbound links may carry a tracking tag so the partner

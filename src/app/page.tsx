@@ -43,7 +43,7 @@ export default function Home() {
               <ul className="mt-2 space-y-1 text-sm">
                 {m.models.map((mo) => (
                   <li key={mo.slug}>
-                    <Link href={`/cars/${m.slug}/${mo.slug}`} className="text-red-700 hover:underline">
+                    <Link href={`/cars/${m.slug}/${mo.slug}`} className="text-red-700 underline decoration-red-300 hover:decoration-red-700">
                       {mo.name}
                     </Link>{" "}
                     <span className="text-stone-500">{formatYears(mo.years)}</span>

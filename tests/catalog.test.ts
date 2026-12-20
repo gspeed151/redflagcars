@@ -61,3 +61,57 @@ describe("vin", () => {
     expect(checkDigitOk("1HGCM82643A004352")).toBe(false);
   });
 });
+
+import { parseTrackBody, isBot, deviceFromUa } from "@/lib/track";
+import { safeEqual, sessionToken } from "@/lib/admin-auth";
+
+describe("tracking", () => {
+  it("accepts a clean page view and strips the query", () => {
+    expect(parseTrackBody({ kind: "pageview", path: "/cars?x=1", ref: "https://www.google.com/search" })).toEqual({
+      kind: "pageview",
+      path: "/cars",
+      target: null,
+      referrerHost: "google.com",
+    });
+  });
+  it("rejects junk, unknown kinds, admin paths and self-referrals", () => {
+    expect(parseTrackBody(null)).toBeNull();
+    expect(parseTrackBody({ kind: "hack", path: "/" })).toBeNull();
+    expect(parseTrackBody({ kind: "pageview", path: "https://evil.com" })).toBeNull();
+    expect(parseTrackBody({ kind: "pageview", path: "/admin" })).toBeNull();
+    expect(parseTrackBody({ kind: "pageview", path: "/", ref: "https://site.com/x" }, "site.com")?.referrerHost).toBeNull();
+  });
+  it("spots bots and devices", () => {
+    expect(isBot("Googlebot/2.1")).toBe(true);
+    expect(isBot(null)).toBe(true);
+    expect(isBot("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile")).toBe(false);
+    expect(deviceFromUa("Mozilla/5.0 (iPhone) Mobile")).toBe("mobile");
+    expect(deviceFromUa("Mozilla/5.0 (Windows NT 10.0)")).toBe("desktop");
+  });
+});
+
+describe("admin auth", () => {
+  it("derives a stable token and compares safely", () => {
+    expect(sessionToken("correct horse battery")).toBe(sessionToken("correct horse battery"));
+    expect(sessionToken("a-long-password-1")).not.toBe(sessionToken("a-long-password-2"));
+    expect(safeEqual("abc", "abc")).toBe(true);
+    expect(safeEqual("abc", "abd")).toBe(false);
+    expect(safeEqual("abc", "abcd")).toBe(false);
+  });
+});
+
+import { isPublishedCarPath } from "@/proxy";
+
+describe("proxy 404s", () => {
+  it("lets real pages and their share images through", () => {
+    expect(isPublishedCarPath("/cars")).toBe(true);
+    expect(isPublishedCarPath("/cars/nissan/rogue/2016")).toBe(true);
+    expect(isPublishedCarPath("/cars/nissan/rogue/2016/")).toBe(true);
+    expect(isPublishedCarPath("/cars/nissan/rogue/2016/opengraph-image")).toBe(true);
+    expect(isPublishedCarPath("/cars/nissan/rogue/2016/opengraph-image-abc123")).toBe(true);
+  });
+  it("blocks made-up years and models", () => {
+    expect(isPublishedCarPath("/cars/nissan/rogue/1990")).toBe(false);
+    expect(isPublishedCarPath("/cars/bogus")).toBe(false);
+  });
+});

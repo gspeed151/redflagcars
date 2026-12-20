@@ -17,12 +17,21 @@ export const SITE_URL = resolveSiteUrl();
  * so nothing shows ads or tracked links before the accounts exist.
  */
 export const MONEY = {
+  /** Google Analytics 4 measurement id, e.g. "G-ABC123XYZ". */
+  gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
   /** Google AdSense publisher id, e.g. "ca-pub-1234567890123456". */
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "",
   /** Amazon Associates tracking tag, e.g. "redflagcars-20". */
   amazonTag: process.env.NEXT_PUBLIC_AMAZON_TAG ?? "",
   /** Full affiliate URL for a vehicle history report partner. */
   historyReportUrl: process.env.NEXT_PUBLIC_HISTORY_REPORT_URL ?? "",
+  /** Affiliate link for a mobile pre-purchase inspection service. */
+  inspectionUrl: process.env.NEXT_PUBLIC_INSPECTION_URL ?? "",
+  /** Form action URL from an email provider (Buttondown, ConvertKit, etc). */
+  newsletterAction: process.env.NEXT_PUBLIC_NEWSLETTER_ACTION ?? "",
+  /** AdSense ad unit ids. Optional: auto ads work without them. */
+  adSlotInArticle: process.env.NEXT_PUBLIC_AD_SLOT_IN_ARTICLE ?? "",
+  adSlotSidebar: process.env.NEXT_PUBLIC_AD_SLOT_SIDEBAR ?? "",
 };
 
 export function amazonSearchUrl(query: string) {

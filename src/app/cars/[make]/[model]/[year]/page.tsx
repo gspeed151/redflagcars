@@ -5,10 +5,11 @@ import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { IssueCard } from "@/components/IssueCard";
 import { JsonLd } from "@/components/JsonLd";
-import { ToolsBox } from "@/components/ToolsBox";
+import { EmailSignup } from "@/components/EmailSignup";
+import { Sidebar } from "@/components/Sidebar";
 import { WALK_AWAY } from "@/data/checklist";
 import { formatYears, getAllYearParams, getYearView } from "@/lib/catalog";
-import { LAST_REVIEWED, SITE_NAME, SITE_URL } from "@/lib/site";
+import { LAST_REVIEWED, MONEY, SITE_NAME, SITE_URL } from "@/lib/site";
 
 
 export function generateStaticParams() {
@@ -43,6 +44,19 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
   const reds = issues.filter((i) => i.severity === "red").length;
   const prev = year > guide.years[0] ? year - 1 : null;
   const next = year < guide.years[1] ? year + 1 : null;
+  const faqs = [
+    {
+      q: `What are the most common problems with the ${name}?`,
+      a: issues.length
+        ? `The known pattern problems are: ${issues.map((i) => i.title.toLowerCase()).join("; ")}.`
+        : `We don't have a pattern problem on file for the ${year}. Run a full inspection and a VIN recall check anyway.`,
+    },
+    { q: `Is the ${name} a good used car to buy?`, a: guide.verdict },
+    {
+      q: `How do I check a ${name} for recalls?`,
+      a: "Enter the VIN in our free recall check to see every recall issued for it, then confirm which are still open on that exact car at nhtsa.gov/recalls or with a franchised dealer. Recall repairs are free.",
+    },
+  ];
 
   return (
     <>
@@ -78,8 +92,11 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
           <h2 className="mt-8 text-2xl font-semibold">Known problems</h2>
           {issues.length ? (
             <div className="mt-4 space-y-4">
-              {issues.map((i) => (
-                <IssueCard key={i.id} issue={i} />
+              {issues.map((i, idx) => (
+                <div key={i.id}>
+                  <IssueCard issue={i} />
+                  {idx === 0 && <AdSlot slot={MONEY.adSlotInArticle} />}
+                </div>
               ))}
             </div>
           ) : (
@@ -89,7 +106,7 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
             </p>
           )}
 
-          <AdSlot />
+          {issues.length < 1 && <AdSlot slot={MONEY.adSlotInArticle} />}
 
           <h2 className="mt-8 text-2xl font-semibold">Extra checks for this model</h2>
           <ul className="mt-2 list-disc space-y-1 pl-6 text-stone-700">
@@ -109,6 +126,18 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
             ))}
           </ul>
 
+          <h2 className="mt-8 text-2xl font-semibold">Quick answers</h2>
+          <dl className="mt-2 space-y-4">
+            {faqs.map((f) => (
+              <div key={f.q}>
+                <dt className="font-semibold text-stone-900">{f.q}</dt>
+                <dd className="mt-1 text-stone-700">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <EmailSignup context={`${guide.make} ${guide.model}`} />
+
           <nav aria-label="Other years" className="no-print mt-10 flex justify-between text-sm">
             {prev ? (
               <Link href={`/cars/${make}/${model}/${prev}`} className="text-red-700 hover:underline">
@@ -122,11 +151,20 @@ export default async function YearPage(props: PageProps<"/cars/[make]/[model]/[y
             ) : <span />}
           </nav>
         </div>
-        <div className="space-y-4">
-          <ToolsBox />
-        </div>
+        <Sidebar />
       </div>
 
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

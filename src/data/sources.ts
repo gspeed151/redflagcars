@@ -55,8 +55,8 @@ export const SRC = {
     url: "https://www.cars.com/articles/ford-extends-warranty-on-more-focus-fiesta-transmissions-407553",
   },
   thetaSettlement: {
-    title: "Kia America press release: Kia and Hyundai resolve engine litigation (2019)",
-    url: "https://www.kiamedia.com/us/en/media/pressreleases/19400/kia-america-and-hyundai-motor-america-resolve-engine-litigation",
+    title: "Hyundai and Kia press release: Hyundai Motor America and Kia Motors America resolve engine litigation (Oct 2019)",
+    url: "https://prnewswire.com/news-releases/hyundai-motor-america-and-kia-motors-america-resolve-engine-litigation-300937047.html",
   },
   thetaHowToTell: {
     title: "The Drive: How to tell if your 2011-2019 Hyundai or Kia engine might fail",
@@ -69,6 +69,42 @@ export const SRC = {
   toyotaZe7: {
     title: "CarComplaints: Toyota ZE7 warranty enhancement for 2AZ-FE oil consumption",
     url: "https://www.carcomplaints.com/Toyota/Camry/2007/tsbs/tsb-ze7-wep-dealer-l.shtml",
+  },
+  subaruOilSettlement: {
+    title: "Jalopnik: Subaru owners win compensation and warranty boost for oil-burning cars (2016)",
+    url: "https://jalopnik.com/subaru-settles-lawsuit-over-oil-burning-cars-1752805682",
+  },
+  toyotaFrameSettlement: {
+    title: "Cars.com: Toyota settles pickup frame rust lawsuit for $3.4 billion",
+    url: "https://www.cars.com/articles/toyota-settles-pickup-frame-rust-lawsuit-for-3-4-billion-453136",
+  },
+  explorerExhaustCr: {
+    title: "Consumer Reports: NHTSA widens investigation into Ford Explorer exhaust leaks",
+    url: "https://www.consumerreports.org/car-safety/nhtsa-widens-investigation-into-ford-explorer-exhaust-leaks",
+  },
+  explorerExhaustNhtsa: {
+    title: "NHTSA engineering analysis EA17002: Ford Explorer exhaust odor in cabin",
+    url: "https://static.nhtsa.gov/odi/inv/2017/INOA-EA17002-5925.PDF",
+  },
+  cherokee9spdReflash: {
+    title: "Autoblog: Jeep Cherokee 9-speed automatic gets software reflash (2015)",
+    url: "https://www.autoblog.com/2015/02/02/jeep-cherokee-9-speed-automatic-software-reflash/",
+  },
+  cherokee9spdRecall: {
+    title: "KOMO News: Woes mount for 9-speed automatic, recall covers 82K Jeep Cherokees",
+    url: "https://komonews.com/news/auto-matters/woes-mount-for-9-speed-automatic-transmission-latest-recall-covers-82k-jeep-cherokees",
+  },
+  tipmInvestigation: {
+    title: "CarComplaints: NHTSA investigation DP14004, TIPM fuel pump relay failures",
+    url: "https://www.carcomplaints.com/Dodge/Grand_Caravan/2008/investigations/totally-integrated-power-module-failure-dp14004.shtml",
+  },
+  odysseyTransRecall: {
+    title: "NHTSA recall data: 2003 Honda Odyssey (includes transmission recall 04V176)",
+    url: "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=odyssey&modelYear=2003",
+  },
+  accordTransRecall: {
+    title: "NHTSA recall data: 2003 Honda Accord (includes transmission recall 04V176)",
+    url: "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=accord&modelYear=2003",
   },
   nhtsaRecalls: {
     title: "NHTSA: check any VIN for open recalls",

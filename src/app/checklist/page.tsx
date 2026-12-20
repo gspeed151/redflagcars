@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ToolsBox } from "@/components/ToolsBox";
+import { EmailSignup } from "@/components/EmailSignup";
+import { Sidebar } from "@/components/Sidebar";
 import { CHECKLIST, WALK_AWAY } from "@/data/checklist";
 import { PrintButton } from "./PrintButton";
 
@@ -46,8 +47,9 @@ export default function ChecklistPage() {
               ))}
             </ul>
           </section>
+          <EmailSignup />
         </div>
-        <ToolsBox />
+        <Sidebar />
       </div>
     </>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { isValidVinFormat, normalizeVin } from "@/lib/vin";
 import { slugify } from "@/lib/catalog";
+import { track } from "@/components/Tracker";
 
 interface Recall {
   campaign: string;
@@ -42,7 +43,10 @@ export function VinForm({ guideKeys }: { guideKeys: string[] }) {
       const res = await fetch(`/api/vin?vin=${encodeURIComponent(clean)}`);
       const data = await res.json();
       if (!res.ok) setError(data.error ?? "Something went wrong.");
-      else setResult(data);
+      else {
+        setResult(data);
+        track("vin_check", [data.vehicle?.make, data.vehicle?.model].filter(Boolean).join(" ") || undefined);
+      }
     } catch {
       setError("Couldn't reach the lookup. Check your connection and try again.");
     } finally {
