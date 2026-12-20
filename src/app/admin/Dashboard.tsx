@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { adminConfigured, isAdmin } from "@/lib/admin-auth";
 import { ensureSchema, getSql } from "@/lib/db";
 import { MONEY, SITE_URL } from "@/lib/site";
@@ -9,6 +10,8 @@ const money = (cents: number) =>
   (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 export async function Dashboard({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  // Always render at request time so env changes and sign-in state are never baked in at build.
+  await connection();
   const params = await searchParams;
 
   if (!adminConfigured()) {
