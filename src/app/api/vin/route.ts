@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
+import { clientKey, createRateLimiter } from "@/lib/ratelimit";
 import { checkDigitOk, isValidVinFormat, normalizeVin } from "@/lib/vin";
+
+// 20 lookups a minute per visitor is plenty for a person, and stops scripts.
+const limiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
+const TIMEOUT_MS = 8000;
 
 const DAY = 60 * 60 * 24;
 
@@ -35,6 +40,13 @@ function parseDmy(d?: string) {
 }
 
 export async function GET(request: Request) {
+  const rl = limiter(clientKey(request));
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "That's a lot of lookups. Give it a minute and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } },
+    );
+  }
   const vin = normalizeVin(new URL(request.url).searchParams.get("vin") ?? "");
   if (!isValidVinFormat(vin)) {
     return NextResponse.json(
@@ -46,7 +58,7 @@ export async function GET(request: Request) {
   try {
     const decodeRes = await fetch(
       `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`,
-      { next: { revalidate: 30 * DAY } },
+      { next: { revalidate: 30 * DAY }, signal: AbortSignal.timeout(TIMEOUT_MS) },
     );
     if (!decodeRes.ok) throw new Error(`vPIC ${decodeRes.status}`);
     const decoded = (await decodeRes.json()) as { Results?: VpicRow[] };
@@ -60,8 +72,9 @@ export async function GET(request: Request) {
       const q = new URLSearchParams({ make, model, modelYear: year });
       const recallRes = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?${q}`, {
         next: { revalidate: DAY },
-      });
-      if (recallRes.ok) {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      }).catch(() => null);
+      if (recallRes?.ok) {
         const data = (await recallRes.json()) as { results?: NhtsaRecall[] };
         // Drop aftermarket equipment campaigns (e.g. "08E050000"): they are
         // about replacement parts, not the car itself. Newest first.
