@@ -28,6 +28,12 @@ interface NhtsaRecall {
   parkOutSide?: boolean;
 }
 
+/** NHTSA sends dates as DD/MM/YYYY. */
+function parseDmy(d?: string) {
+  const m = d?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return m ? Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : 0;
+}
+
 export async function GET(request: Request) {
   const vin = normalizeVin(new URL(request.url).searchParams.get("vin") ?? "");
   if (!isValidVinFormat(vin)) {
@@ -57,7 +63,11 @@ export async function GET(request: Request) {
       });
       if (recallRes.ok) {
         const data = (await recallRes.json()) as { results?: NhtsaRecall[] };
-        recalls = data.results ?? [];
+        // Drop aftermarket equipment campaigns (e.g. "08E050000"): they are
+        // about replacement parts, not the car itself. Newest first.
+        recalls = (data.results ?? [])
+          .filter((r) => r.NHTSACampaignNumber?.[2] !== "E")
+          .sort((a, b) => parseDmy(b.ReportReceivedDate) - parseDmy(a.ReportReceivedDate));
       }
     }
 
