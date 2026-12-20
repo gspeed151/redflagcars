@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getAllYearParams, getMakes } from "@/lib/catalog";
 import { getComparePairs } from "@/lib/insights";
+import { CATEGORIES } from "@/lib/problems";
 
 // Every /cars URL we publish. Anything else gets a real 404 status, so
 // search engines don't index empty "soft 404" pages.
@@ -13,6 +14,8 @@ for (const m of getMakes()) {
   }
 }
 VALID.add("/compare");
+VALID.add("/problems");
+for (const c of CATEGORIES) VALID.add(`/problems/${c.slug}`);
 for (const p of getComparePairs()) VALID.add(`/compare/${p.slug}`);
 for (const p of getAllYearParams()) VALID.add(`/cars/${p.make}/${p.model}/${p.year}`);
 
@@ -39,5 +42,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/cars/:path*", "/compare/:path*"],
+  matcher: ["/cars/:path*", "/compare/:path*", "/problems/:path*"],
 };

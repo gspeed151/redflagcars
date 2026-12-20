@@ -14,6 +14,8 @@ export function SiteFooter() {
           <p className="mt-2">Content last reviewed {LAST_REVIEWED}.</p>
         </div>
         <ul className="flex flex-wrap content-start gap-x-4 gap-y-2 sm:justify-end">
+          <li><Link className="hover:text-stone-900 hover:underline" href="/problems">Problems by type</Link></li>
+          <li><Link className="hover:text-stone-900 hover:underline" href="/compare">Compare cars</Link></li>
           <li><Link className="hover:text-stone-900 hover:underline" href="/about">About and methods</Link></li>
           <li><Link className="hover:text-stone-900 hover:underline" href="/affiliate-disclosure">Affiliate disclosure</Link></li>
           <li><Link className="hover:text-stone-900 hover:underline" href="/privacy">Privacy</Link></li>

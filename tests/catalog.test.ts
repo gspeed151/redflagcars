@@ -166,3 +166,12 @@ describe("rate limiter", () => {
     expect(check("k9", 0).ok).toBe(false);
   });
 });
+
+import { CATEGORIES, issuesIn } from "@/lib/problems";
+
+describe("problem categories", () => {
+  it("every category has entries and slugs are unique", () => {
+    expect(new Set(CATEGORIES.map((c) => c.slug)).size).toBe(CATEGORIES.length);
+    for (const c of CATEGORIES) expect(issuesIn(c).length).toBeGreaterThan(0);
+  });
+});

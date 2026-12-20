@@ -1,5 +1,6 @@
 import { SRC } from "./sources";
 import type { Guide, Issue } from "./types";
+import { MORE_GUIDES } from "./guides-more";
 
 /*
  * Every guide is one model generation. Year pages are built from these by
@@ -836,4 +837,5 @@ export const GUIDES: Guide[] = [
     ],
     extraChecks: ["Check that the power steering hose isn't leaking onto the exhaust (V6, recalled)."],
   },
+  ...MORE_GUIDES,
 ];

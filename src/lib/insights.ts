@@ -60,7 +60,7 @@ export function segmentOf(bodyStyle: string): string {
   const b = bodyStyle.toLowerCase();
   if (b.includes("pickup")) return b.includes("full") ? "Full-size pickup" : "Midsize pickup";
   if (b.includes("minivan")) return "Minivan";
-  if (b.includes("3-row")) return "3-row SUV";
+  if (b.includes("3-row") || b.includes("full-size suv")) return "3-row SUV";
   if (b.includes("midsize suv")) return "Midsize SUV";
   if (b.includes("suv") || b.includes("crossover")) return "Compact SUV";
   if (b.includes("midsize")) return "Midsize car";
